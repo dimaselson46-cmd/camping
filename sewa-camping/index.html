@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Rimba — Penyewaan Alat Camping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">R<span>↟</span></div>
+      <p class="eyebrow">RUANG KERJA PETUGAS</p>
+      <h1>Selamat datang<br>di alam terbuka.</h1>
+      <p class="muted">Masuk untuk mengelola penyewaan alat camping.</p>
+      <label>Username<input name="username" autocomplete="username" required autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary full-width" type="submit">Masuk ke dashboard <span>→</span></button>
+      <p id="loginError" class="form-error" role="alert"></p>
+      <p class="login-hint">Akun demo: <b>admin</b> · Kata sandi: <b>admin123</b></p>
+    </form>
+    <div class="login-landscape" aria-hidden="true"><div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div></div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Rimba dashboard"><span class="brand-mark small">R<span>↟</span></span><span>rimba<small>OUTDOOR RENTAL</small></span></a>
+      <div class="sidebar-label">MENU UTAMA</div>
+      <nav class="navigation" aria-label="Menu utama">
+        <button class="nav-link active" data-tab="pantauan"><span class="nav-icon">◷</span>Pantauan harian<span id="pendingBadge" class="nav-badge">0</span></button>
+        <button class="nav-link" data-tab="transaksi"><span class="nav-icon">＋</span>Transaksi baru</button>
+        <button class="nav-link" data-tab="alat"><span class="nav-icon">▤</span>Data alat</button>
+        <button class="nav-link" data-tab="riwayat"><span class="nav-icon">⌕</span>Riwayat penyewa</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-icon">✳</span><p><b>Persiapan matang,</b><br>petualangan nyaman.</p></div>
+        <div class="user-card"><div class="avatar">R</div><div class="user-info"><b id="staffName">Petugas</b><small>Petugas aktif</small></div><button id="logoutButton" class="icon-button" title="Keluar" aria-label="Keluar">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><span class="breadcrumb">Ruang kerja /</span> <b id="pageTitle">Pantauan harian</b></div><div class="today-chip"><span>◷</span><span id="todayLabel"></span></div></header>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <section id="tab-pantauan" class="tab-panel active">
+        <div class="page-heading"><div><p class="eyebrow">OPERASIONAL</p><h1>Pantauan harian</h1><p class="muted">Lihat penyewaan aktif dan prioritaskan pengembalian yang terlambat.</p></div><button class="button button-primary" data-go="transaksi">＋ Buat transaksi</button></div>
+        <div class="summary-grid">
+          <article class="summary-card"><span class="summary-icon green">◷</span><div><span>Belum kembali</span><b id="activeCount">0</b></div></article>
+          <article class="summary-card"><span class="summary-icon orange">!</span><div><span>Terlambat</span><b id="lateCount">0</b></div></article>
+          <article class="summary-card"><span class="summary-icon blue">▤</span><div><span>Dalam pantauan</span><b id="watchCount">0</b></div></article>
+        </div>
+        <div class="section-heading"><div><h2>Daftar pengembalian</h2><p class="muted">Transaksi terlambat muncul lebih dahulu.</p></div><button id="refreshButton" class="button button-light">↻ Perbarui</button></div>
+        <div class="table-wrap"><table><thead><tr><th>PENYEWA</th><th>ALAT DISEWA</th><th>TANGGAL SEWA</th><th>BATAS KEMBALI</th><th>STATUS</th><th></th></tr></thead><tbody id="monitorRows"></tbody></table><div id="monitorEmpty" class="empty-state hidden"><span>✦</span><b>Semua aman di basecamp</b><p>Belum ada transaksi yang perlu dipantau.</p></div></div>
+      </section>
+
+      <section id="tab-transaksi" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">PENYEWAAN</p><h1>Transaksi baru</h1><p class="muted">Catat penyewaan dan cek ketersediaan alat sebelum disimpan.</p></div></div>
+        <form id="rentalForm" class="content-card">
+          <div class="card-heading"><span class="step-number">01</span><div><h2>Informasi penyewa</h2><p>Detail kontak dan periode penyewaan.</p></div></div>
+          <div class="form-grid">
+            <label>Nama penyewa<input name="nama_penyewa" required maxlength="120" placeholder="Contoh: Andi Pratama"></label>
+            <label>Nomor HP<input name="no_hp" required maxlength="30" placeholder="08xxxxxxxxxx" inputmode="tel"></label>
+            <label>Tanggal ambil<input name="tanggal_ambil" type="date" required></label>
+            <label>Tanggal kembali<input name="tanggal_kembali" type="date" required></label>
+            <label class="span-2">Catatan <span class="optional">(opsional)</span><textarea name="catatan" rows="2" placeholder="Catatan tambahan untuk petugas"></textarea></label>
+          </div>
+          <div class="divider"></div>
+          <div class="card-heading"><span class="step-number">02</span><div><h2>Racik paket alat</h2><p>Pilih alat manual atau minta bantuan rekomendasi AI.</p></div></div>
+          <div class="ai-box">
+            <div class="ai-title"><span class="sparkle">✳</span><div><b>Asisten paket Rimba</b><small>Saran perlengkapan berdasarkan kebutuhan pelanggan</small></div><span class="ai-tag">AI</span></div>
+            <div class="ai-input-row"><textarea id="aiStory" rows="2" placeholder="Contoh: 4 orang, 2 malam, cuaca berpotensi hujan, medan dingin..."></textarea><button id="aiButton" class="button button-dark" type="button">✳ Minta saran</button></div>
+            <p class="ai-disclaimer">Saran hanya untuk perlengkapan. Penilaian keselamatan jalur adalah wewenang pemandu.</p>
+          </div>
+          <div class="item-picker"><label class="picker-name">Pilih alat<select id="equipmentSelect"><option value="">Pilih tanggal dahulu</option></select></label><label class="picker-quantity">Jumlah<input id="itemQuantity" type="number" min="1" value="1"></label><button id="addItemButton" class="button button-light add-button" type="button">＋ Tambah alat</button></div>
+          <div id="availabilityHint" class="availability-hint">Pilih tanggal ambil dan kembali untuk melihat stok yang tersedia.</div>
+          <div class="table-wrap cart-wrap"><table><thead><tr><th>ALAT</th><th>STOK TERSEDIA</th><th>JUMLAH</th><th>ALASAN / CATATAN</th><th></th></tr></thead><tbody id="cartRows"></tbody></table><div id="cartEmpty" class="cart-empty">Belum ada alat di daftar penyewaan.</div></div>
+          <div class="form-footer"><p>Stok akan diperiksa kembali saat transaksi disimpan.</p><button class="button button-primary" type="submit">Simpan penyewaan <span>→</span></button></div>
+        </form>
+      </section>
+
+      <section id="tab-alat" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">INVENTARIS</p><h1>Data alat</h1><p class="muted">Kelola perlengkapan yang tersedia untuk disewakan.</p></div></div>
+        <div class="content-card">
+          <div class="section-heading"><div><h2>Tambah alat baru</h2><p class="muted">Kapasitas wajib untuk tenda dan tas.</p></div></div>
+          <form id="equipmentForm" class="equipment-form">
+            <label>Nama alat<input name="nama_alat" required maxlength="120" placeholder="Nama alat"></label>
+            <label>Jenis<select name="jenis" required><option value="tenda">Tenda</option><option value="tas">Tas</option><option value="kompor">Kompor</option><option value="matras">Matras</option><option value="lampu">Lampu</option><option value="lainnya">Lainnya</option></select></label>
+            <label id="capacityField">Kapasitas<input name="kapasitas" placeholder="4 orang / 60 liter"></label>
+            <label>Stok total<input name="stok_total" type="number" min="0" value="1" required></label>
+            <button class="button button-primary" type="submit">＋ Tambah alat</button>
+          </form>
+        </div>
+        <div class="section-heading inventory-heading"><div><h2>Inventaris alat</h2><p class="muted">Stok total pada sistem.</p></div></div>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+
+      <section id="tab-riwayat" class="tab-panel">
+        <div class="page-heading"><div><p class="eyebrow">PELANGGAN</p><h1>Riwayat penyewa</h1><p class="muted">Cari transaksi dan rekam jejak berdasarkan nomor HP.</p></div></div>
+        <form id="historyForm" class="search-card"><span class="search-icon">⌕</span><input name="no_hp" inputmode="tel" placeholder="Masukkan nomor HP penyewa" required><button class="button button-primary" type="submit">Cari riwayat</button></form>
+        <div id="historyResults" class="hidden">
+          <div class="summary-grid history-summary">
+            <article class="summary-card"><span class="summary-icon blue">▤</span><div><span>Total transaksi</span><b id="historyTotal">0</b></div></article>
+            <article class="summary-card"><span class="summary-icon orange">↻</span><div><span>Pernah terlambat</span><b id="historyLate">0</b></div></article>
+            <article class="summary-card"><span class="summary-icon red">×</span><div><span>Pernah batal</span><b id="historyCancelled">0</b></div></article>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>ALAT DISEWA</th><th>STATUS</th><th>CATATAN</th></tr></thead><tbody id="historyRows"></tbody></table><div id="historyEmpty" class="empty-state hidden"><b>Belum ada riwayat</b><p>Nomor HP ini belum pernah tercatat.</p></div></div>
+        </div>
+      </section>
+      <footer class="footer">Dibuat untuk petualangan yang lebih siap <span>✳</span></footer>
+    </main>
+  </div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
